@@ -1,7 +1,32 @@
+import { useState } from "react";
+import Home from "../home/Home";
+
 function Login() {
-  return (
-    <div>Login</div>
-  )
+
+    const [isLogged, setIsLogged] = useState(false);
+
+    return (
+        <>
+            {
+            isLogged ? (
+                <>
+                    <Home
+                        titulo="Componente Home"
+                        texto="Bem-vindo de Volta!"
+                    />
+                    <div>
+                        <button onClick={() => setIsLogged(false)}>Sair</button>
+                    </div>
+                </>
+            ) : (
+                    <div>
+                        <h2>Componente Login</h2>
+                        <button onClick={() => setIsLogged(true)}>Entrar</button>
+                    </div>
+                )
+            }
+        </>
+    )
 }
 
 export default Login
